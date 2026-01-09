@@ -1,0 +1,50 @@
+/* =========================================================
+   HERO / CAROUSEL SECTION
+========================================================= */
+
+.carousel-item {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 100vh;
+    position: relative;
+}
+
+/* Background khusus tiap slide */
+.slide-1 {
+    background-image: url("../img/go.jpg");
+}
+
+.slide-2 {
+    background-image: url("../img/kh.jpg");
+}
+
+.slide-3 {
+    background-image: url("../img/kawah.jpg");
+}
+
+/* Overlay gelap agar teks lebih terbaca */
+.carousel-item::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 1;
+}
+
+/* Pastikan konten di atas overlay */
+.carousel-item .container {
+    position: relative;
+    z-index: 2;
+}
+
+/* Teks hero */
+.hero h1 {
+    color: #fff;
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+.hero p {
+    color: #f8f9fa;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+}
