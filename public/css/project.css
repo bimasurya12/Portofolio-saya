@@ -1,14 +1,16 @@
 /* ===== SECTION PROJECT ===== */
 .project {
-    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+    background:
+        linear-gradient(rgba(10, 25, 38, 0.86), rgba(10, 25, 38, 0.9)),
         url("../img/hp.jpg") center center / cover no-repeat;
     min-height: 100vh;
-    padding: 100px 0;
+    padding: 80px 0;
     display: flex;
     justify-content: center;
     align-items: center;
     position: relative;
     overflow: hidden;
+    isolation: isolate;
 }
 
 /* Efek overlay animasi cahaya */
@@ -39,90 +41,143 @@
 }
 
 /* ===== JUDUL UTAMA ===== */
-h2.text-center.mb-4.fw-bold {
-    color: #fff;
-    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.8);
-    font-weight: 800;
-    font-size: 36px;
-    letter-spacing: 1px;
-    margin-bottom: 60px;
+.project-content {
     position: relative;
-    text-transform: uppercase;
+    z-index: 1;
 }
 
-/* Garis bawah animasi */
-h2.text-center.mb-4.fw-bold::after {
-    content: "";
-    position: absolute;
-    bottom: -10px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 120px;
-    height: 4px;
-    background: linear-gradient(90deg, #00c6ff, #0072ff);
-    border-radius: 2px;
-    animation: underlineSlide 2.5s infinite ease-in-out;
-}
-@keyframes underlineSlide {
-    0%,
-    100% {
-        width: 60px;
-    }
-    50% {
-        width: 120px;
-    }
-}
-
-/* ===== CARD UTAMA (Glass Effect) ===== */
-.project .content-box {
-    position: relative;
-    max-width: 950px;
-    background: rgba(255, 255, 255, 0.15);
-    padding: 40px 50px;
-    border-radius: 25px;
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.45);
-    text-align: center;
-    transition: transform 0.4s ease, box-shadow 0.4s ease;
-}
-
-.project .content-box:hover {
-    transform: scale(1.03);
-    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.6);
-}
-
-/* ===== JUDUL PROJECT ===== */
-.project .content-box h2 {
+.project-kicker {
+    color: #f4c95d;
+    font-size: 0.75rem;
     font-weight: 700;
-    font-size: 30px;
-    margin-bottom: 20px;
+    letter-spacing: 0.22em;
+}
+.project-heading {
     color: #fff;
-    text-transform: capitalize;
+    font-size: clamp(2rem, 4vw, 3.4rem);
+    margin: 0.8rem 0;
+}
+.project-intro {
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.8;
+    margin: 0 auto 2.2rem;
+    max-width: 640px;
 }
 
-/* ===== PARAGRAF ===== */
-.project .content-box p {
-    font-size: 17px;
-    line-height: 1.9;
-    text-align: justify;
-    color: #f1f1f1;
-    margin-top: 10px;
-    letter-spacing: 0.3px;
+.project-card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 24px 55px rgba(0, 0, 0, 0.32);
+    overflow: hidden;
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease;
+    animation: projectReveal 0.8s ease both;
 }
 
-/* Tambahan: animasi fade-in */
-@keyframes fadeInUp {
+.project-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 30px 65px rgba(0, 0, 0, 0.4);
+}
+
+.project-image-wrap {
+    height: 220px;
+    overflow: hidden;
+    position: relative;
+}
+
+.project-image {
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+    width: 100%;
+}
+.project-card:hover .project-image {
+    transform: scale(1.05);
+}
+.project-status {
+    background: #f4c95d;
+    bottom: 1rem;
+    color: #142536;
+    font-size: 0.7rem;
+    font-weight: 800;
+    left: 1rem;
+    letter-spacing: 0.12em;
+    padding: 0.55rem 0.75rem;
+    position: absolute;
+}
+.project-card-body {
+    padding: 1.5rem 1.75rem 1.75rem;
+}
+.project-meta {
+    color: #b7791f;
+    display: flex;
+    font-size: 0.72rem;
+    font-weight: 800;
+    justify-content: space-between;
+    letter-spacing: 0.12em;
+    margin-bottom: 0.75rem;
+}
+.project-card h3 {
+    color: #142536;
+    font-size: 1.65rem;
+    font-weight: 800;
+    margin-bottom: 0.6rem;
+}
+.project-summary {
+    color: #334155;
+    font-size: 0.95rem;
+    line-height: 1.65;
+    margin-bottom: 1rem;
+}
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1.1rem;
+}
+.project-tags span {
+    background: #edf2f3;
+    border-radius: 999px;
+    color: #334155;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.35rem 0.6rem;
+}
+.project-link {
+    color: #142536;
+    font-weight: 800;
+    text-decoration: none;
+}
+.project-link:hover {
+    color: #b7791f;
+}
+
+@keyframes projectReveal {
     from {
         opacity: 0;
-        transform: translateY(20px);
+        transform: translateY(22px);
     }
     to {
         opacity: 1;
         transform: translateY(0);
     }
 }
-.project .content-box {
-    animation: fadeInUp 1.2s ease forwards;
+
+@media (max-width: 576px) {
+    .project {
+        padding: 80px 0;
+    }
+    .project-image-wrap {
+        height: 220px;
+    }
+    .project-card-body {
+        padding: 1.5rem;
+    }
+    .project-card h3 {
+        font-size: 1.65rem;
+    }
+    .project-summary {
+        font-size: 0.98rem;
+    }
 }

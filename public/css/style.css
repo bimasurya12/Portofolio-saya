@@ -6,7 +6,8 @@
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    height: 100vh;
+    height: min(780px, 100vh);
+    min-height: 620px;
     position: relative;
 }
 
@@ -28,7 +29,12 @@
     content: "";
     position: absolute;
     inset: 0;
-    background: rgba(0, 0, 0, 0.4);
+    background: linear-gradient(
+        90deg,
+        rgba(8, 19, 31, 0.84) 0%,
+        rgba(8, 19, 31, 0.48) 52%,
+        rgba(8, 19, 31, 0.25) 100%
+    );
     z-index: 1;
 }
 
@@ -38,13 +44,170 @@
     z-index: 2;
 }
 
+.hero-content {
+    max-width: 920px;
+    padding: 2rem 4rem;
+    animation: heroReveal 0.9s ease both;
+}
+
+.hero-content::before {
+    background: #f4c95d;
+    content: "";
+    height: 3px;
+    margin-bottom: 1.5rem;
+    width: 58px;
+}
+
+.hero-kicker {
+    color: #f4c95d;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    margin-bottom: 1rem;
+}
+
+.hero-kicker i {
+    color: rgba(255, 255, 255, 0.55);
+    font-style: normal;
+    margin: 0 0.35rem;
+}
+
 /* Teks hero */
 .hero h1 {
     color: #fff;
-    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.6);
+    font-size: clamp(2.7rem, 6vw, 5.4rem);
+    letter-spacing: 0.02em;
+    line-height: 1.05;
+    text-shadow: 2px 3px 12px rgba(0, 0, 0, 0.45);
 }
 
 .hero p {
     color: #f8f9fa;
+    max-width: 650px;
+    line-height: 1.7;
     text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+.hero-actions {
+    display: flex;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.hero-btn {
+    border-radius: 999px;
+    font-weight: 700;
+    padding: 0.8rem 1.45rem;
+    transition:
+        transform 0.25s ease,
+        background-color 0.25s ease,
+        color 0.25s ease;
+}
+
+.hero-btn:hover {
+    transform: translateY(-3px);
+}
+
+.hero-btn-primary {
+    background: #f4c95d;
+    border-color: #f4c95d;
+    color: #142536;
+}
+
+.hero-btn-primary:hover {
+    background: #ffe08a;
+    border-color: #ffe08a;
+    color: #142536;
+}
+
+.hero-btn-ghost {
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    color: #fff;
+}
+
+.hero-btn-ghost:hover {
+    background: #fff;
+    color: #142536;
+}
+
+.hero-scroll-note {
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    margin-top: 2rem;
+}
+
+.hero-scroll-note span {
+    color: #f4c95d;
+    display: inline-block;
+    font-size: 1rem;
+    margin-left: 0.35rem;
+    animation: scrollHint 1.5s ease-in-out infinite;
+}
+
+.carousel-indicators [data-bs-target] {
+    width: 28px;
+    height: 4px;
+    border: 0;
+    border-radius: 3px;
+    background-color: #fff;
+    opacity: 0.5;
+    transition:
+        width 0.25s ease,
+        opacity 0.25s ease;
+}
+
+.carousel-indicators .active {
+    width: 52px;
+    background-color: #f4c95d;
+    opacity: 1;
+}
+
+@keyframes heroReveal {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes scrollHint {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(4px);
+    }
+}
+
+@media (max-width: 576px) {
+    .carousel-item {
+        min-height: 560px;
+    }
+
+    .hero-content {
+        padding: 1.5rem;
+    }
+
+    .hero-kicker {
+        font-size: 0.65rem;
+        letter-spacing: 0.15em;
+    }
+
+    .hero p {
+        font-size: 1rem;
+    }
+
+    .hero-btn {
+        padding: 0.7rem 1.1rem;
+    }
+
+    .hero-scroll-note {
+        margin-top: 1.5rem;
+    }
 }

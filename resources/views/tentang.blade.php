@@ -3,7 +3,7 @@
 @section('title', 'Tentang')
 
 @section('content')
-<section class="tentang py-5">
+<section id="tentang" class="tentang py-5">
     <div class="container text-center">
         <h2 class="fw-bold mb-4">Tentang Saya</h2>
         <div class="row justify-content-center align-items-start">
@@ -19,33 +19,27 @@
                     <h3 class="fw-bold mb-3">M. Bima Surya</h3>
 
                     <p class="lead">
-                        Seorang freshgraduate sarjana <strong>Teknik Informatika</strong>, memiliki keahlian dalam 
-                        pengelolaan sistem informasi dan database. Terampil dalam menganalisis serta mengembangkan 
-                        sistem informasi untuk meningkatkan efisiensi operasional.
+                        Lulusan Sarjana Informatika dengan pengalaman dalam <strong>troubleshooting hardware dan software</strong>,
+                        pemeliharaan sistem, serta dukungan teknis untuk mendukung kelancaran operasional IT.
                     </p>
 
                     <p>
-                        Memiliki pengalaman magang dalam <strong>entry data</strong> dan 
-                        <strong>perancangan sistem informasi</strong>, yang memperkuat kemampuan teknis 
-                        serta pemahaman terhadap pengelolaan data.
+                        Memiliki kemampuan dalam menganalisis dan menyelesaikan permasalahan teknis, melakukan
+                        maintenance perangkat dan sistem, serta mengelola data secara akurat. Berpengalaman mendukung
+                        perbaikan dan pemeliharaan aplikasi <strong>SIMRS</strong> serta menangani berbagai kebutuhan teknis pengguna.
                     </p>
 
                     <p>
-                        Dikenal sebagai individu dengan kemampuan <strong>problem-solving</strong> yang baik, 
-                        mampu bekerja dalam tim secara efektif, serta komunikatif dalam berkolaborasi 
-                        untuk mencapai tujuan bersama.
-                    </p>
-
-                    <p>
-                        Antusias dalam mengembangkan keterampilan di bidang <strong>teknologi informasi</strong> 
-                        dan siap berkontribusi dalam lingkungan profesional.
+                        Memiliki kemampuan <strong>problem-solving</strong>, bekerja secara teliti dan sistematis, serta mampu
+                        berkolaborasi dalam tim. Siap mengembangkan kompetensi di bidang infrastruktur IT, server, jaringan,
+                        dan data center serta berkontribusi dalam menjaga stabilitas dan keandalan operasional teknologi informasi.
                     </p>
 
                     <!-- Info Kontak -->
                     <ul class="list-unstyled mt-3">
                         <li>📧 Email: <a href="mailto:bimasuryajaya22@gmail.com">bimasuryajaya22@gmail.com</a></li>
                         <li>📍 Lokasi: Sidoarjo, Indonesia</li>
-                        <li>💼 Freshgraduate & Open for Opportunities</li>
+                        <li>💼 IT Support & Open for Opportunities</li>
                     </ul>
 
                     <!-- Sosial Media -->

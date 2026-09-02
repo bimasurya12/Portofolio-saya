@@ -1,24 +1,46 @@
 /* === Bagian Skill Section === */
 .skill {
-    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
         url("../img/daun.jpg") center center / cover no-repeat;
     min-height: 100vh;
-    padding: 80px 0;
+    padding: 110px 0;
     position: relative;
 }
 
-/* Judul utama */
-h2.text-center.mb-4.fw-bold {
-    color: #fff;
-    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+.skill-content {
+    position: relative;
+    z-index: 1;
+}
+
+.skill-kicker {
+    display: block;
+    color: #f4c95d;
+    font-size: 0.75rem;
     font-weight: 700;
-    margin-bottom: 50px;
+    letter-spacing: 0.22em;
+    margin-bottom: 0.8rem;
+    text-align: center;
+}
+
+.skill h2 {
+    color: #fff;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+    margin-bottom: 0.9rem;
+}
+
+.skill-intro {
+    color: rgba(255, 255, 255, 0.78);
+    line-height: 1.7;
+    margin: 0 auto 3rem;
+    max-width: 620px;
 }
 
 /* Container slider */
 .slider-container {
     position: relative;
-    width: 90%;
+    width: min(100%, 1080px);
     margin: auto;
     overflow: hidden;
     display: flex;
@@ -34,41 +56,70 @@ h2.text-center.mb-4.fw-bold {
 
 .slide-track {
     display: flex;
-    gap: 20px;
+    gap: 18px;
     transition: transform 0.6s ease-in-out;
 }
 
 /* Tiap slide */
 .slide {
-    min-width: 200px;
+    background: rgba(255, 255, 255, 0.93);
+    border: 1px solid rgba(244, 201, 93, 0.22);
+    border-radius: 14px;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.2);
+    flex: 0 0 calc((100% - 54px) / 4);
+    min-height: 190px;
+    padding: 1.35rem 1rem;
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
+    gap: 0.9rem;
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.slide:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 34px rgba(0, 0, 0, 0.3);
 }
 
 /* Gambar skill */
 .slide img {
-    width: 100px;
-    height: auto;
-    transition: transform 0.3s ease, filter 0.3s ease;
+    width: 82px;
+    height: 82px;
+    object-fit: contain;
+    transition:
+        transform 0.3s ease,
+        filter 0.3s ease;
     filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.3));
 }
 
 .slide img:hover {
-    transform: scale(1.15);
+    transform: scale(1.08);
     filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.7));
+}
+
+.slide span {
+    color: #142536;
+    font-size: 0.9rem;
+    font-weight: 700;
 }
 
 /* Tombol navigasi */
 .nav-btn {
-    background-color: rgba(255, 255, 255, 0.2);
-    border: none;
-    color: white;
-    font-size: 30px;
-    padding: 10px 15px;
+    background-color: #f4c95d;
+    border: 2px solid #f4c95d;
+    color: #142536;
+    font-size: 22px;
+    width: 46px;
+    height: 46px;
+    padding: 0;
     cursor: pointer;
     border-radius: 50%;
-    transition: background-color 0.3s ease, transform 0.2s ease;
+    transition:
+        background-color 0.3s ease,
+        transform 0.2s ease;
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
@@ -76,7 +127,8 @@ h2.text-center.mb-4.fw-bold {
 }
 
 .nav-btn:hover {
-    background-color: rgba(255, 255, 255, 0.4);
+    background-color: #fff;
+    border-color: #fff;
     transform: translateY(-50%) scale(1.1);
 }
 
@@ -91,11 +143,29 @@ h2.text-center.mb-4.fw-bold {
 
 /* Responsif */
 @media (max-width: 768px) {
+    .skill {
+        padding: 80px 0;
+    }
+
+    .skill-intro {
+        margin-bottom: 2rem;
+    }
+
+    .slide {
+        flex-basis: calc((100% - 18px) / 2);
+    }
+
     .slide img {
         width: 80px;
     }
     .nav-btn {
         font-size: 24px;
         padding: 8px 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .slide {
+        flex-basis: 100%;
     }
 }

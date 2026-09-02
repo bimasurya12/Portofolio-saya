@@ -2,24 +2,31 @@
 @section('title', 'project')
 
 @section('content')
-<section class="project py-5">
-  <div class="container text-center">
-    <h2 class="fw-bold mb-5 text-white">Project</h2> {{-- Judul utama jadi putih --}}
+<section id="project" class="project py-5">
+  <div class="container project-content text-center">
+    <span class="project-kicker">SELECTED WORK</span>
+    <h2 class="project-heading fw-bold">Project yang Saya Kerjakan</h2>
+    <p class="project-intro">Eksplorasi solusi digital yang dirancang untuk membuat proses kerja lebih aman, cepat, dan terstruktur.</p>
 
     <div class="row justify-content-center">
-      <div class="col-md-6 mb-4">
-        <div class="card shadow-sm h-100 border-0" style="background: rgba(255, 255, 255, 0.15); backdrop-filter: blur(12px);">
-          <img src="{{ asset('img/login.jpg') }}" alt="Project Payment Gateway" class="card-img-top rounded-top">
-          <div class="card-body text-center text-white"> {{-- Tambahkan text-white di sini --}}
-            <h5 class="card-title fw-bold mb-3 text-white">Project Payment Gateway</h5> {{-- Warna putih --}}
-            <p class="card-text text-start" style="text-align: justify; line-height: 1.7; color: #f1f1f1;">
+      <div class="col-lg-7 col-xl-6 mb-4">
+        <article class="project-card">
+          <div class="project-image-wrap">
+            <img src="{{ asset('img/login.jpg') }}" alt="Tampilan project Payment Gateway" class="project-image">
+            <span class="project-status">CASE STUDY</span>
+          </div>
+          <div class="project-card-body text-start">
+            <div class="project-meta"><span>01</span><span>WEB APPLICATION</span></div>
+            <h3>Payment Gateway</h3>
+            <p class="project-summary">
               Payment gateway merupakan perangkat lunak yang berfungsi sebagai jembatan keamanan antara pelanggan, merchant, dan institusi keuangan dalam memproses transaksi pembayaran secara daring.
               Pada proyek ini, saya mengembangkan sebuah sistem pembayaran berbasis website melalui kolaborasi antara pihak kampus dan BPRS Jombang.
               Sistem pembayaran tersebut diintegrasikan menggunakan layanan Midtrans sebagai penyedia payment gateway, guna memastikan proses transaksi berlangsung aman, cepat, dan terstandarisasi.
             </p>
-            <a href="#" class="btn btn-light mt-2 px-4 fw-semibold" style="border-radius: 25px;">Detail</a>
+            <div class="project-tags"><span>Midtrans</span><span>Payment System</span><span>Web App</span></div>
+            <a href="#" class="project-link">Lihat detail project <span aria-hidden="true">&rarr;</span></a>
           </div>
-        </div>
+        </article>
       </div>
     </div>
   </div>
